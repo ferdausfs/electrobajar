@@ -3,107 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ElectroBAJAR | Phone stands and car holders, pay on delivery in Saudi Arabia</title>
+<title>ElectroBAJAR | Phone gadgets, pay on delivery in Saudi Arabia</title>
 <meta name="description" content="Phone stands and car holders delivered across Saudi Arabia. Cash on delivery, 14-day returns.">
-<meta name="theme-color" content="#ece8e1">
-<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#141113">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<canvas class="air" id="air" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<div class="topbar"><span>Free delivery in Saudi Arabia &nbsp;·&nbsp; Cash on delivery &nbsp;·&nbsp; 14-day returns</span></div>
+<div class="pre" id="pre" aria-hidden="true"><span class="pre-l">Electro<b>BAJAR</b></span><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
 
-<header class="pill" id="pill">
-  <a class="mark" href="#top" aria-label="ElectroBAJAR home">ElectroBAJAR</a>
-  <nav aria-label="Main"><a href="#range">The range</a><a href="#terms">Delivery</a></nav>
-  <a class="btn btn--sm" href="https://wa.me/966XXXXXXXXX" rel="noopener">Order on WhatsApp</a>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="ElectroBAJAR home">Electro<b>BAJAR</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#products" data-f="all">New &amp; Featured</a>
+      <a href="#products" data-f="car">For Car</a>
+      <a href="#products" data-f="desk">For Desk</a>
+      <a href="#products" data-f="all">Shop All</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="hd-wa" href="https://wa.me/966XXXXXXXXX" rel="noopener"><span>Chat on WhatsApp</span></a>
+  </div>
 </header>
 
 <main id="top">
-  <section class="hero zone">
-    <div class="container hero-grid">
+  <section class="hero">
+    <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+    <div class="wrap hero-in">
       <div class="hero-txt">
-        <h1>Phone gadgets, paid at your door.</h1>
-        <p class="lead">Phone stands and car holders, delivered across Saudi Arabia, cash on delivery.</p>
-        <p class="actions"><a class="btn" href="#range">See the range</a><a class="ul" href="#terms">Delivery and returns</a></p>
+        <p class="eyebrow in" style="--d:.1s">For your phone</p>
+        <h1><span class="ln"><span style="--d:.2s">Foldable</span></span><span class="ln"><span style="--d:.32s">Phone Stand</span></span></h1>
+        <p class="sub in" style="--d:.5s">Ring buckle. Retractable. Made for your desk.</p>
+        <div class="in" style="--d:.65s"><a class="btn mag" href="#products"><span>New arrival</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <figure class="print">
-        <div class="mat"><div class="photo" data-slot="hero" data-alt="Foldable phone stand">
-          <img src="https://cf.cjdropshipping.com/20248302-37d7-4b87-83a5-e4094c1c9cae.jpg" width="800" height="800" alt="Foldable phone stand on a desk" fetchpriority="high">
-        </div></div>
-        <figcaption class="label"><span>Foldable phone stand</span> <span class="muted num">49 SAR, VAT included</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="range" id="range">
-    <div class="container">
-      <h2>Two gadgets, priced plainly.</h2>
-      <div class="rail" role="tablist" aria-label="Choose a gadget">
-        <button class="strip s-desk" role="tab" id="t-desk" aria-controls="p-desk" aria-selected="true" data-k="desk"><span>Desk stand</span></button>
-        <button class="strip s-car" role="tab" id="t-car" aria-controls="p-car" aria-selected="false" data-k="car" tabindex="-1"><span>Car holder</span></button>
-      </div>
-
-      <div class="stock offer" id="p-desk" role="tabpanel" aria-labelledby="t-desk">
-        <div class="mat"><div class="photo" data-slot="desk" data-alt="Foldable phone stand">
-          <img src="https://cf.cjdropshipping.com/a2d6dd90-32b8-4266-a305-09b6d6d85596.jpg" width="800" height="800" alt="Foldable phone stand with ring buckle">
-        </div></div>
-        <div class="wall">
-          <h3>Foldable phone stand</h3>
-          <p class="muted label">Ring buckle, retractable desktop stand</p>
-          <p class="price num"><span>49</span> SAR <small class="muted">VAT included</small></p>
-          <ul class="rows"><li>Foldable design</li><li>Ring buckle</li><li>Retractable desktop stand</li></ul>
-          <a class="btn" href="https://wa.me/966XXXXXXXXX?text=Hi%20ElectroBAJAR%2C%20I%20want%20to%20order%3A%20Foldable%20Phone%20Stand%20(SKU%20CJJT1229164)" rel="noopener">Order on WhatsApp</a>
+      <div class="hero-vis in-v" style="--d:.3s">
+        <div class="slider" id="slider">
+          <img class="on" src="https://cf.cjdropshipping.com/20248302-37d7-4b87-83a5-e4094c1c9cae.jpg" width="600" height="600" alt="Foldable phone stand" fetchpriority="high">
+          <img src="https://cf.cjdropshipping.com/fb022b6b-2d99-4972-8c43-a07dc5d5428d.jpg" width="600" height="600" alt="Foldable phone stand in use" loading="lazy">
+          <img src="https://cf.cjdropshipping.com/1242bc3f-08b8-469e-ac18-9733800c325e.jpg" width="600" height="600" alt="Phone stand folded" loading="lazy">
+          <img src="https://cf.cjdropshipping.com/a2d6dd90-32b8-4266-a305-09b6d6d85596.jpg" width="600" height="600" alt="Phone stand on desk" loading="lazy">
         </div>
-      </div>
-
-      <div class="stock offer" id="p-car" role="tabpanel" aria-labelledby="t-car" hidden>
-        <div class="mat"><div class="photo fillbox"><span class="fill">Photograph of the car holder to come</span></div></div>
-        <div class="wall">
-          <h3>Magnetic car phone holder</h3>
-          <p class="muted label">Air vent magnet mount</p>
-          <p class="price num"><span>79</span> SAR <small class="muted">was 99 SAR, VAT included</small></p>
-          <ul class="rows"><li>Strong magnet</li><li>Universal grip</li><li>360 rotation</li></ul>
-          <a class="btn" href="https://wa.me/966XXXXXXXXX?text=Hi%20ElectroBAJAR%2C%20I%20want%20to%20order%3A%20Magnetic%20Car%20Phone%20Holder%20(SKU%20CJSJSJSJ00933)" rel="noopener">Order on WhatsApp</a>
-        </div>
+        <div class="chip c1"><b>49 SAR</b><span>VAT included</span></div>
+        <div class="chip c2"><b>Pay on delivery</b><span>Across Saudi Arabia</span></div>
+        <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
       </div>
     </div>
   </section>
 
-  <section class="statement zone">
-    <div class="container st-grid">
-      <h2 class="display-s">You pay when it reaches your door.</h2>
-      <p class="wall-text">Send your order on WhatsApp. We confirm your city and address with you, then the parcel travels to Saudi Arabia. You hand over cash when it arrives.</p>
+  <div class="marq" aria-hidden="true"><div class="marq-in" id="marq">
+    <span>Free delivery in Saudi Arabia</span><i>✦</i><span>Cash on delivery</span><i>✦</i><span>14-day easy returns</span><i>✦</i><span>Delivery in 10-17 business days</span><i>✦</i>
+    <span>Free delivery in Saudi Arabia</span><i>✦</i><span>Cash on delivery</span><i>✦</i><span>14-day easy returns</span><i>✦</i><span>Delivery in 10-17 business days</span><i>✦</i>
+  </div></div>
+
+  <section class="wrap sec">
+    <p class="kicker rv">Collections</p>
+    <div class="coll">
+      <a class="card dark rv" href="#products" data-f="car">
+        <svg class="art" viewBox="0 0 320 260" aria-hidden="true">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3a3539"/><stop offset="1" stop-color="#1c1819"/></linearGradient></defs>
+          <g class="vent" stroke="#4a4448" stroke-width="3"><path d="M20 190h280M20 210h280M20 230h280" /></g>
+          <g class="float"><rect x="112" y="30" width="96" height="176" rx="16" fill="url(#g1)" stroke="#f2d27a" stroke-width="2"/><rect x="120" y="42" width="80" height="150" rx="8" fill="#0e0c0d"/><circle cx="160" cy="215" r="14" fill="#f2d27a"/><circle cx="160" cy="215" r="6" fill="#141113"/></g>
+        </svg>
+        <div class="card-txt"><h2>Car Phone Holder</h2><p>Strong magnet. Universal grip.</p><span class="btn light"><span>Explore now</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card soft rv" href="#products" data-f="desk" style="--d:.12s">
+        <img src="https://cf.cjdropshipping.com/1242bc3f-08b8-469e-ac18-9733800c325e.jpg" width="500" height="500" alt="" loading="lazy">
+        <div class="card-txt"><h2>Desk Stand</h2><p>Foldable design.</p><span class="btn"><span>Shop now</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
     </div>
   </section>
 
-  <section class="terms" id="terms">
-    <div class="container">
-      <h2>Delivery and returns</h2>
-      <table class="ruled">
-        <tbody>
-          <tr><th scope="row">Payment</th><td>Cash on delivery. No card needed.</td></tr>
-          <tr><th scope="row">Delivery</th><td>Free across Saudi Arabia, in 10 to 17 business days.</td></tr>
-          <tr><th scope="row">Returns</th><td>Within 14 days of delivery, unused, in the original packaging.</td></tr>
-          <tr><th scope="row">Prices</th><td>In SAR, VAT included.</td></tr>
-          <tr><th scope="row">Questions</th><td><a class="ul" href="https://wa.me/966XXXXXXXXX" rel="noopener">Ask on WhatsApp</a></td></tr>
-        </tbody>
-      </table>
+  <section class="wrap sec" id="products">
+    <h2 class="h2" data-split>Our gadgets</h2>
+    <div class="tabs rv" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="car">Car</button>
+      <button data-f="desk">Desk</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <noscript><p>Please enable JavaScript to see products.</p></noscript>
+  </section>
+
+  <section class="why" id="why">
+    <div class="orb o3" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow light rv">Why ElectroBAJAR</p>
+      <h2 class="split fill" data-fill>Simple gadgets. Pay when it arrives.</h2>
+      <a class="btn light mag rv" href="#how"><span>How it works</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="how">
+    <h2 class="h2" data-split>How it works</h2>
+    <ol class="steps">
+      <li class="rv"><b>1</b><h3>Choose</h3><p>Pick a gadget and send your order on WhatsApp.</p></li>
+      <li class="rv" style="--d:.12s"><b>2</b><h3>We confirm</h3><p>We confirm your city and address with you.</p></li>
+      <li class="rv" style="--d:.24s"><b>3</b><h3>Pay on delivery</h3><p>Pay cash when it reaches you. Delivery takes 10-17 business days.</p></li>
+    </ol>
+  </section>
+
+  <section class="assure">
+    <div class="wrap assure-in">
+      <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm10 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg><p>Free delivery in Saudi Arabia</p></div>
+      <div class="rv" style="--d:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg><p>Cash on delivery</p></div>
+      <div class="rv" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></svg><p>14-day easy returns</p></div>
     </div>
   </section>
 </main>
 
-<footer class="colophon">
-  <div class="container colo-grid">
-    <p class="mark">ElectroBAJAR</p>
-    <p class="label muted">Phone stands and car holders for Saudi Arabia. Orders and questions on WhatsApp. © 2026 ElectroBAJAR.</p>
-    <p class="label"><a class="ul" href="#range">The range</a> <a class="ul" href="#terms">Delivery</a> <a class="ul" href="#top">Back to top</a></p>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div><h3>Shop</h3><a href="#products" data-f="all">All gadgets</a><a href="#products" data-f="car">Car holders</a><a href="#products" data-f="desk">Desk stands</a></div>
+    <div><h3>Customer care</h3><a href="#how">How it works</a><a href="https://wa.me/966XXXXXXXXX" rel="noopener">WhatsApp</a></div>
+    <p class="small">Prices in SAR, VAT included. Delivery 10-17 business days. Returns within 14 days of delivery.</p>
   </div>
+  <div class="big" aria-hidden="true" data-split-big>ElectroBAJAR</div>
+  <div class="wrap ft-bot"><span>© 2026 ElectroBAJAR. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
-<script>document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script src="app.js"></script>
 </body>
 </html>
