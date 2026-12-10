@@ -1,78 +1,73 @@
-// products live here; owner edits this list (add real exact-SKU photo URLs to img for the car holder)
-const WA = "https://wa.me/966XXXXXXXXX"; // shortcut: placeholder number, replace before launch
-const IMG = "https://cf.cjdropshipping.com/";
-const P = [
-  { slug: "car", sku: "CJSJSJSJ00933", name: "Magnetic Car Phone Holder - Air Vent Magnet Mount", price: 79, was: 99, tag: "Best seller", imgs: [], claims: ["Strong magnet", "Universal grip", "360 rotation"] },
-  { slug: "desk", sku: "CJJT1229164", name: "Foldable Phone Stand - Ring Buckle Retractable Desktop", price: 49, was: null, tag: "Best value",
-    imgs: ["a2d6dd90-32b8-4266-a305-09b6d6d85596.jpg", "20248302-37d7-4b87-83a5-e4094c1c9cae.jpg"].map(f => IMG + f), claims: ["Foldable design", "Ring buckle", "Retractable desktop stand"] }
-];
-const ART = `<svg viewBox="0 0 320 260" aria-hidden="true"><g stroke="#4a4448" stroke-width="3"><path d="M20 190h280M20 210h280M20 230h280"/></g><rect x="112" y="30" width="96" height="176" rx="16" fill="#2b2629" stroke="#f2d27a" stroke-width="2"/><rect x="120" y="42" width="80" height="150" rx="8" fill="#0e0c0d"/><circle cx="160" cy="215" r="14" fill="#f2d27a"/><circle cx="160" cy="215" r="6" fill="#141113"/></svg>`;
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const grid = $("#grid");
-
-function render(f) {
-  grid.innerHTML = P.filter(p => f === "all" || p.slug === f).map((p, i) => {
-    const off = p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
-    const msg = encodeURIComponent(`Hi ElectroBAJAR, I want to order: ${p.name} (SKU ${p.sku})`);
-    const media = p.imgs.length ? p.imgs.map((u, k) => `<img src="${u}" width="500" height="500" alt="${k ? "" : esc(p.name)}" loading="lazy">`).join("") : ART;
-    return `<article class="pcard" style="--d:${i * .1}s">
-      <div class="pimg${p.imgs.length ? "" : " noimg"}">${off ? `<em class="badge">${off}% OFF</em>` : ""}<em class="badge gold">${esc(p.tag)}</em>${media}
-        <a class="quick" href="${WA}?text=${msg}" rel="noopener">Order on WhatsApp</a></div>
-      <h3>${esc(p.name)}</h3>
-      <p class="price">${p.price} SAR ${p.was ? `<s>${p.was} SAR</s>` : ""} <small>VAT included</small></p>
-      <ul>${p.claims.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-    </article>`;
-  }).join("");
-  $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+// the strips: pick a gadget, its offer opens (both panels exist in the HTML, the first shows without script)
+const strips = [...document.querySelectorAll(".strip")];
+function pick(s) {
+  strips.forEach(x => {
+    const on = x === s;
+    x.setAttribute("aria-selected", on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById("p-" + x.dataset.k).hidden = !on;
+  });
 }
-document.addEventListener("click", e => { const t = e.target.closest("[data-f]"); if (t) render(t.dataset.f); });
-render("all");
-
-// split headline words / footer letters (aria-hidden copy is decorative; heading text stays in DOM)
-$$("[data-split]").forEach(el => {
-  el.setAttribute("aria-label", el.textContent);
-  el.innerHTML = el.textContent.split(" ").map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span> `).join("");
+strips.forEach((s, i) => {
+  s.addEventListener("click", () => pick(s));
+  s.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    const n = strips[(i + d + strips.length) % strips.length];
+    pick(n); n.focus();
+  });
 });
-const big = $("[data-split-big]");
-big.innerHTML = [...big.textContent].map((c, i) => `<span class="ch${i >= 7 ? " g" : ""}" style="--i:${i}">${c}</span>`).join("");
 
-// reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
-$$(".rv,.split,.big").forEach(el => io.observe(el));
-
-// header state + progress bar
-const hd = $("#hd"), bar = $(".progress i");
-addEventListener("scroll", () => {
-  hd.classList.toggle("sc", scrollY > 20);
-  bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`;
-}, { passive: true });
-
-// hero slider with progress dots
-const slides = $$("#slider img"), dots = $("#dots");
-let cur = 0, timer;
-slides.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Slide ${i + 1}`); b.onclick = () => go(i); dots.append(b); });
-function go(i) {
-  cur = (i + slides.length) % slides.length;
-  slides.forEach((s, k) => s.classList.toggle("on", k === cur));
-  $$("button", dots).forEach((b, k) => { b.classList.remove("on"); void b.offsetWidth; b.classList.toggle("on", k === cur); });
-  clearTimeout(timer);
-  if (!reduce) timer = setTimeout(() => go(cur + 1), 4500);
-}
-go(0);
-
-if (!reduce && matchMedia("(hover:hover)").matches) {
-  // subtle parallax on hero visual
-  const hero = $(".hero"), sl = $("#slider");
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    sl.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * -18 + "px");
-    sl.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * -14 + "px");
-  });
-  // magnetic buttons
-  $$(".mag").forEach(b => {
-    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
-    b.addEventListener("pointerleave", () => b.style.transform = "");
-  });
+// the air: a slow warped field of cream and amber veils; the pointer parts it. Paused when no zone is on screen.
+const cv = document.getElementById("air");
+const gl = cv.getContext("webgl", { antialias: false, alpha: false });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (gl) {
+  const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const fs = `precision mediump float;
+uniform vec2 R;uniform float T;uniform vec3 M;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*1.6;
+  vec2 m=M.xy*vec2(R.x/R.y,1.)*1.6;vec2 d=p-m;
+  p+=normalize(d+1e-4)*exp(-dot(d,d)*2.2)*M.z*.45;
+  p.y-=T*.035;
+  vec2 q=vec2(fbm(p+vec2(0,T*.02)),fbm(p+vec2(5.2,1.3)));
+  float r=fbm(p+3.2*q+vec2(T*.015,0.));
+  vec3 paper=vec3(.925,.910,.884),cream=vec3(.968,.952,.915),amber=vec3(.965,.878,.730);
+  vec3 c=mix(paper,cream,smoothstep(.25,.7,r));
+  c=mix(c,amber,smoothstep(.55,.9,q.x)*.55);
+  gl_FragColor=vec4(c,1.);
+}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T"), uM = gl.getUniformLocation(pr, "M");
+    const size = () => { cv.width = Math.max(2, innerWidth >> 1); cv.height = Math.max(2, innerHeight >> 1); gl.viewport(0, 0, cv.width, cv.height); };
+    size(); addEventListener("resize", size);
+    let mx = .5, my = .5, sx = .5, sy = .5, force = 0, t = 4, last = performance.now(), run = false, onScreen = 0;
+    addEventListener("pointermove", e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; force = Math.min(1, force + .25); }, { passive: true });
+    const draw = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      t += dt; sx += (mx - sx) * .08; sy += (my - sy) * .08; force *= .96;
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform3f(uM, sx, sy, force);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (run) requestAnimationFrame(draw);
+    };
+    draw(last); // one still frame is the reduced-motion and fallback state
+    if (!reduce) {
+      const go = () => { const want = onScreen > 0 && !document.hidden; if (want && !run) { run = true; last = performance.now(); requestAnimationFrame(draw); } else if (!want) run = false; };
+      const zs = [...document.querySelectorAll(".zone")];
+      const io = new IntersectionObserver(es => { es.forEach(e => { e.target._on = e.isIntersecting; }); onScreen = zs.filter(x => x._on).length; go(); });
+      zs.forEach(z => io.observe(z));
+      document.addEventListener("visibilitychange", go);
+    }
+  }
 }
